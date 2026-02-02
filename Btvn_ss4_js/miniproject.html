@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let correctUser = "admin";
+        let correctPass = "12345";
+        let failCount = 0;
+        let loginSuccess = false;
+        for (failCount = 0; failCount < 3; failCount++) {
+            let user = prompt("Nhập tài khoản:");
+            let pass = prompt("Nhập mật khẩu:");
+            if (user !== correctUser) {
+                alert("Sai tài khoản");
+            } else if (pass !== correctPass) {
+                alert("Sai mật khẩu");
+            } else {
+                alert("Đăng nhập thành công");
+                loginSuccess = true;
+                break;
+            }
+        }
+        if (!loginSuccess) {
+            alert("Tài khoản đã bị khóa");
+        }
+        if (loginSuccess) {
+            let choice;
+            do {
+                choice = prompt(
+                    "MENU\n" +
+                    "1. Phân loại mã số sách\n" +
+                    "2. Thiết kế sơ đồ kho sách\n" +
+                    "3. Dự toán phí bảo trì\n" +
+                    "4. Tìm mã số sách may mắn\n" +
+                    "5. Thoát");
+                switch (choice) {
+                    case "1":
+                        let total = 0;
+                        let even = 0;
+                        let odd = 0;
+                        while (true) {
+                            let n = Number(prompt("Nhập mã sách (0 để dừng):"));
+                            if (n === 0) break;
+                            total++;
+                            if (n % 2 === 0) {
+                                even++;
+                            } else {
+                                odd++;
+                            }
+                        }
+                        alert(
+                            "Tổng mã sách: " + total +
+                            "\nSố chẵn (Khoa học): " + even +
+                            "\nSố lẻ (Nghệ thuật): " + odd);
+                        break;
+                    case "2":
+                        let rows = Number(prompt("Nhập số hàng:"));
+                        let cols = Number(prompt("Nhập số cột:"));
+                        for (let i = 1; i <= rows; i++) {
+                            let line = "";
+                            for (let j = 1; j <= cols; j++) {
+                                if (i === j) {
+                                    line += "[" + i + "-" + j + "](Kệ ưu tiên) ";
+                                } else {
+                                    line += "[" + i + "-" + j + "] ";
+                                }
+                            }
+                            alert(line);    
+                        }
+                        break;
+                    case "3":
+                        let books = Number(prompt("Nhập số lượng sách:"));
+                        let cost = Number(prompt("Phí bảo trì 1 cuốn:"));
+                        let years = Number(prompt("Số năm dự toán:"));
+                        for (let y = 1; y <= years; y++) {
+                            let totalCost = books * cost;
+                            alert("Năm " + y + ": " + totalCost + " đ");
+                            cost = cost * 1.1;
+                        }
+                        break;
+                    case "4":
+                        let n = Number(prompt("Nhập N:"));
+                        let countLucky = 0;
+                        for (let i = 1; i <= n; i++) {
+                            if (i % 3 === 0 && i % 5 !== 0) {
+                                alert(i);
+                                countLucky++;
+                            }
+                        }
+                        alert("Tổng mã sách may mắn: " + countLucky);
+                        break;
+                    case "5":
+                        alert("Hệ thống đang đăng xuất...");
+                        break;
+                    default:
+                        alert("Lựa chọn không hợp lệ");
+                        break;
+                }
+            } while (choice != "5");
+        }
+    </script>
+</body>
+</html>
